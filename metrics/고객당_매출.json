@@ -1,0 +1,25 @@
+{
+  "id": "revenue_per_customer",
+  "name": "고객당 매출",
+  "purpose": "월간 보고서에서 월말 유지 고객 한 명당 그 달에 청구한 금액이 얼마인지 보고한다",
+  "kind": "derived",
+  "unit": "원",
+  "inputs": { "a": "monthly_billing_total", "b": "month_end_retained_customers" },
+  "formula": "a / b",
+  "elements": {
+    "numerator": "월 청구 합계 (monthly_billing_total) — 월말 유지 고객의 청구만 더한 값",
+    "denominator": "월말 유지 고객 수 (month_end_retained_customers)",
+    "period": "월 단위",
+    "filter": "없음(전체)",
+    "exclusion": "월말 유지 고객이 아닌 고객의 청구 (입력 정의서 월 청구 합계의 제외 항목을 따른다)",
+    "min_sample": { "value": null, "reason": "분모가 월말 유지 고객 수 전체라 별도 표본 기준을 두지 않는다" }
+  },
+  "rejected": [
+    {
+      "name": "해지한 고객의 청구까지 전부 더한 값 ÷ 월말 유지 고객 수",
+      "reason": "분자와 분모의 대상이 달라 고객당 매출이 1.5% 높게 나온다 (2025-12: 34,116원 대신 33,615원)"
+    }
+  ],
+  "unanswerable": "청구한 금액을 실제로 받았는지(수납)와, 말일 전에 해지한 고객이 그 달 안에 얼마를 썼는지는 이 지표로 알 수 없다",
+  "decision": null
+}
